@@ -1,5 +1,5 @@
 import { Extension } from '@tiptap/core';
-import { Plugin, PluginKey } from '@tiptap/pm/state';
+import { Plugin, PluginKey, type EditorState } from '@tiptap/pm/state';
 import { Decoration, DecorationSet, type EditorView } from '@tiptap/pm/view';
 
 export const A4 = { width: 794, height: 1123, margin: 76, gap: 28 };
@@ -86,6 +86,24 @@ function measure(view: EditorView): { breaks: Break[]; pages: number } {
     });
     return { breaks, pages: Math.max(1, page + 1, Math.ceil((bottom + A4.margin + A4.gap) / stride)) };
   } finally { dom.classList.remove('pagination-measuring'); }
+}
+
+// Splits a document into A4 pages at once, without waiting for the next frame (used to print it). With the pages of
+// `shown`, the editor in the A4 view, the breaks are the ones on screen: measured again at another zoom, a line that
+// just fits could move to the next page.
+export function paginateNow(view: EditorView, shown?: EditorState): number {
+  const show = (layout: Partial<Layout>) => view.dispatch(view.state.tr.setMeta(paginationKey, layout).setMeta('addToHistory', false));
+  show({ enabled: true, breaks: [], pages: 1 });
+  const seen = shown && paginationKey.getState(shown) as Layout | undefined;
+  // If a line has wrapped at another word, the break goes to the start of that line.
+  const lineStart = (pos: number) => {
+    const $pos = view.state.doc.resolve(pos); if (!$pos.parent.isTextblock) return pos;
+    const line = view.coordsAtPos(pos, 1); let at = pos;
+    while (at > $pos.start() && view.coordsAtPos(at - 1, 1).bottom > (line.top + line.bottom) / 2) at--;
+    return at;
+  };
+  const layout = seen?.enabled ? { breaks: seen.breaks.map(b => ({ ...b, pos: lineStart(b.pos) })), pages: seen.pages } : measure(view);
+  show(layout); return layout.pages;
 }
 
 export const Pagination = Extension.create({

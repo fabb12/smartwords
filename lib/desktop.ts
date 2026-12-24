@@ -4,6 +4,8 @@ export const DESKTOP_REPO = 'fabb12/smartwords';
 export type LocalRequest = { id: string; url: string; method: 'GET' | 'POST'; token: string; body?: string };
 export type LocalEvent = { type: 'headers'; status: number } | { type: 'chunk'; text: string } | { type: 'done' } | { type: 'error'; message: string };
 type Desktop = { platform: string; version: string; protect: (text: string) => string | null; reveal: (data: string) => string | null;
+  // Missing in the versions of the app installed before this function: they print from the system window.
+  savePdf?: (name: string) => Promise<boolean>;
   localRequest?: (request: LocalRequest, onEvent: (event: LocalEvent) => void) => () => void };
 declare global { interface Window { scriviaDesktop?: Desktop } }
 

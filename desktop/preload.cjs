@@ -6,6 +6,7 @@ contextBridge.exposeInMainWorld('scriviaDesktop', {
   version: ipcRenderer.sendSync('scrivia:version'),
   protect: text => ipcRenderer.sendSync('scrivia:protect', String(text)),
   reveal: data => ipcRenderer.sendSync('scrivia:reveal', String(data)),
+  savePdf: name => ipcRenderer.invoke('scrivia:pdf', String(name)),
   localRequest: (request, onEvent) => {
     if (!request || typeof request.id !== 'string' || !/^[a-zA-Z0-9-]{1,80}$/.test(request.id) || typeof onEvent !== 'function') throw new Error('Richiesta locale non valida.');
     const channel = 'scrivia:local:' + request.id;
