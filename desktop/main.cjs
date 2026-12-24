@@ -1,7 +1,8 @@
 // Scrivia desktop: the GitHub Pages build (out-pages) packaged with Electron.
 // The app is served from app://scrivia, a fixed origin, so documents saved in its storage
 // survive updates; AI providers are called directly, without the browser's CORS limits.
-const { app, BrowserWindow, Menu, ipcMain, net, protocol, safeStorage, session, shell } = require('electron');
+const { app, BrowserWindow, Menu, dialog, ipcMain, net, protocol, safeStorage, session, shell } = require('electron');
+const fs = require('node:fs/promises');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { registerLocalModels } = require('./local-models.cjs');
@@ -52,6 +53,18 @@ function keyVault() {
   ipcMain.on('scrivia:version', event => { event.returnValue = app.getVersion(); });
 }
 
+// PDF: the page has prepared its A4 sheets for printing (lib/print-sheets.ts); here they become a file.
+function savePdf() {
+  ipcMain.handle('scrivia:pdf', async (event, name) => {
+    if (!event.senderFrame?.url.startsWith(ORIGIN + '/')) return false;
+    const file = String(name).replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').slice(0, 150) || 'Documento';
+    const data = await event.sender.printToPDF({ preferCSSPageSize: true, printBackground: true });
+    const { canceled, filePath } = await dialog.showSaveDialog(BrowserWindow.fromWebContents(event.sender), { defaultPath: file + '.pdf', filters: [{ name: 'PDF', extensions: ['pdf'] }] });
+    if (canceled || !filePath) return false;
+    await fs.writeFile(filePath, data); return true;
+  });
+}
+
 let win = null;
 function createWindow() {
   win = new BrowserWindow({
@@ -79,5 +92,5 @@ app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) createWind
 app.whenReady().then(() => {
   // macOS needs the standard menu for copy, paste and quit; elsewhere the app uses its own toolbar.
   if (process.platform !== 'darwin') Menu.setApplicationMenu(null);
-  serveApp(); allowProviders(); keyVault(); registerLocalModels(ipcMain); createWindow(); checkForUpdates();
+  serveApp(); allowProviders(); keyVault(); savePdf(); registerLocalModels(ipcMain); createWindow(); checkForUpdates();
 });

@@ -91,7 +91,7 @@ La disposizione del tablet è memorizzata a parte: quella salvata sul computer n
 
 Sugli schermi fino a 720 px l’app passa da sola a una modalità semplificata, pensata per il tocco:
 
-- in alto solo ☰ (documenti), il titolo, **Installa** e ⋯ (tutte le altre azioni: importa, trova, cronologia, provider, tema, esporta in Word/PDF/testo/backup);
+- in alto solo ☰ (documenti), il titolo, **Installa** e ⋯ (tutte le altre azioni: importa, trova, cronologia, provider, tema, esporta in Word/PDF/Markdown/testo/backup);
 - il foglio occupa tutto lo schermo, con testo più grande;
 - in basso una barra con annulla, ripeti, grassetto, corsivo, titoletto, elenco e il pulsante **AI**, che resta sopra la tastiera;
 - le proposte dell’AI compaiono sopra la barra con i pulsanti grandi **Accetta** e **Scarta** (sul telefono non c’è il tasto Tab);
@@ -219,7 +219,12 @@ L’app comprende il progetto creativo e aiuta a realizzarlo senza sostituirsi a
 - Editor Tiptap: titoli, grassetto, corsivo, sottolineato, colori, evidenziazione, allineamento, font, elenchi, collegamenti, immagini, tabelle e annulla/ripeti.
 - Salvataggio automatico in D1, isolamento per utente e controllo di versione per evitare sovrascritture tra schede.
 - Cronologia fino a 30 versioni; conservazione esplicita della versione attuale prima del ripristino.
-- Importazione DOCX, TXT e backup JSON Scrivia; esportazione DOCX, HTML, TXT, JSON e stampa/PDF del browser. Il PDF contiene sempre tutto il documento, su carta bianca, anche dalle viste A4 con più pagine affiancate e in tema scuro (prima le colonne oltre la prima pagina venivano tagliate).
+- Importazione DOCX, TXT e backup JSON Scrivia; esportazione DOCX, PDF, Markdown, TXT, HTML, LaTeX e JSON.
+- **Salva come Word, PDF, Markdown o testo**: il menu accanto al pulsante di salvataggio, sulla barra in alto (anche a schermo intero), e il pulsante verde **Esporta** in alto a destra; sul telefono, menu ⋯ → Esporta.
+  - **Word (.docx)**: stesso aspetto dell’anteprima A4, con margini, caratteri, dimensioni, colori, interlinea, spazi tra i blocchi, righe vuote, rientri, citazioni, tabelle, immagini (anche WebP) e numero di pagina. Titoli ed elenchi sono stili ed elenchi veri, quindi il file si modifica normalmente. «Sistema» diventa il nome del font in uso sul computer (Segoe UI su Windows; su Mac e iPhone Helvetica Neue, perché il font di Apple non è disponibile in Word). L’impaginazione la calcola Word: una riga può passare alla pagina vicina.
+  - **PDF**: le stesse pagine dell’anteprima «1 pagina», con le stesse interruzioni, da qualunque vista, zoom, tema o dispositivo; testo selezionabile, carta bianca, numeri di pagina. Nel browser si apre la finestra di stampa: come destinazione scegli **Salva come PDF**. L’app desktop chiede dove salvare e scrive il file.
+  - **Markdown (.md)**: titoli, grassetto, corsivo, barrato, link, elenchi, citazioni, codice, tabelle e immagini (in fondo al file); sottolineato ed evidenziato come `<u>` e `<mark>`. Caratteri, dimensioni e colori non esistono in Markdown.
+  - **Testo (.txt)**: solo il testo, con capoversi, righe vuote, spazi, elenchi e tabelle (colonne separate da tabulazioni).
 - Ricerca e sostituzione, conteggio parole e caratteri, modalità concentrazione e schermo intero (icona in alto a destra; Esc per uscire).
 - Vista a pagine: dal menu accanto a «Trova e sostituisci» scegli la vista continua oppure il testo diviso in pagine A4, con 1, 2, 3, 4 o 6 pagine visibili insieme. Con più pagine i fogli formano una griglia: al massimo due colonne, poi nuove righe (pagine 1-2 nella prima riga, 3-4 nella seconda…); la pagina si rimpicciolisce per far stare le righe scelte nella finestra e le altre si raggiungono scorrendo in verticale. La griglia richiede un browser con `column-wrap` (Chrome/Edge 145+ e l’app desktop); altrove le pagine restano affiancate in orizzontale. La scelta resta memorizzata nel browser.
 - Ogni comando mostra un suggerimento (tooltip) che spiega a cosa serve, al passaggio del mouse o con la tastiera.
@@ -352,7 +357,7 @@ Il testo viene inviato al provider selezionato quando l’AI è attiva. Le richi
 
 ## Limiti della prima versione
 
-Non è una replica completa di Microsoft Word: non include collaborazione simultanea, revisioni con accettazione/rifiuto, commenti condivisi, note a piè di pagina, sommario automatico, intestazioni o impaginazione tipografica avanzata. L’import/export DOCX conserva i contenuti comuni ma non garantisce fedeltà perfetta a documenti complessi. Le nuove immagini esportate conservano proporzioni e dimensioni adattate; WebP viene rappresentato con testo alternativo nel DOCX. Il controllo ortografico dipende dal browser. Ricerca limitata a sequenze dentro un singolo nodo di testo (può non trovare parole divise da cambi di formattazione).
+Non è una replica completa di Microsoft Word: non include collaborazione simultanea, revisioni con accettazione/rifiuto, commenti condivisi, note a piè di pagina, sommario automatico, intestazioni o impaginazione tipografica avanzata. L’import/export DOCX conserva i contenuti comuni ma non garantisce fedeltà perfetta a documenti complessi. Le immagini esportate conservano proporzioni e dimensioni; WebP e AVIF diventano PNG nel DOCX, e un’immagine web che il sito non lascia leggere è sostituita dal testo alternativo. Il controllo ortografico dipende dal browser. Ricerca limitata a sequenze dentro un singolo nodo di testo (può non trovare parole divise da cambi di formattazione).
 
 Documenti fino a circa 2 MB per richiesta, immagini sorgenti fino a 12 MB, ottimizzate prima del salvataggio e testo AI fino a 10.000 caratteri per proposta. Non è prevista sincronizzazione offline: in caso di errore di salvataggio viene mostrato un avviso, ed è possibile esportare la copia in memoria. Non sono state eseguite chiamate a pagamento ai provider: la verifica live richiede una chiave valida, un modello disponibile e credito sul relativo account.
 
